@@ -1,124 +1,153 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { User, Sparkles } from "lucide-react";
+import { User, Sparkles, Briefcase } from "lucide-react";
 import Image from "next/image";
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion } from "framer-motion";
 
 export function About() {
-    const sectionRef = useRef<HTMLDivElement>(null);
-    const imageRef = useRef<HTMLDivElement>(null);
-    const textRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.from(imageRef.current, {
-                scrollTrigger: {
-                    trigger: sectionRef.current,
-                    start: "top bottom-=100",
-                    toggleActions: "play none none reverse",
-                },
-                x: -50,
-                opacity: 0,
-                duration: 1.5,
-                ease: "power4.out",
-            });
-
-            gsap.from(".about-reveal", {
-                scrollTrigger: {
-                    trigger: textRef.current,
-                    start: "top bottom-=100",
-                    toggleActions: "play none none reverse",
-                },
-                y: 50,
-                opacity: 0,
-                duration: 1.2,
-                stagger: 0.2,
-                ease: "power3.out",
-            });
-        }, sectionRef);
-
-        return () => ctx.revert();
-    }, []);
-
     return (
-        <section id="about" ref={sectionRef} className="py-32 px-6 relative overflow-hidden">
+        <section id="about" className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden">
             <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center ">
-                    <div ref={imageRef} className="relative  group mt-0 lg:-mt-[300px] xl:mt-0  ">
-                        <div className="absolute -inset-6 bg-gradient-to-tr from-purple-600 to-indigo-600 rounded-[4rem] blur-[80px] opacity-10 dark:opacity-20 group-hover:opacity-30 transition-opacity duration-700 " />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    
+                    {/* Image Block */}
+                    <motion.div 
+                        initial={{ opacity: 0, x: -40 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative group mx-auto w-full max-w-md lg:max-w-none"
+                    >
+                        <div className="absolute -inset-4 bg-gradient-to-tr from-purple-600 to-indigo-600 rounded-[3rem] sm:rounded-[4rem] blur-[60px] opacity-15 dark:opacity-25 group-hover:opacity-35 transition-opacity duration-700 pointer-events-none" />
 
-                        <div className="relative aspect-square rounded-[4rem] overflow-hidden border-2 border-black/5 dark:border-white/5 shadow-2xl bg-blue-400/50 dark:bg-white/5 backdrop-blur-sm ">
+                        <div className="relative aspect-square rounded-[2.5rem] sm:rounded-[3.5rem] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl bg-purple-500/5 backdrop-blur-sm">
                             <Image
                                 src="https://i.ibb.co.com/60xWLW5r/profiles.png"
                                 alt="About Sharmin Akter Reka"
                                 fill
-                                className="object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-1000 scale-105"
+                                className="object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                                sizes="(max-width: 768px) 100vw, 500px"
                             />
                         </div>
 
-                        {/* Status Badge */}
-                        <div className="absolute -bottom-8 -right-8 p-8 bg-white dark:bg-[#0f172a] border border-black/5 dark:border-white/5 rounded-[3rem] shadow-2xl animate-float">
-                            <div className="flex items-center gap-5">
-                                <div className="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
-                                    <Sparkles size={28} />
+                        {/* Experience Status Badge */}
+                        <motion.div 
+                            animate={{ y: [0, -6, 0] }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                            className="absolute -top-4 -left-2 sm:-top-6 sm:-left-6 p-3.5 sm:p-5 bg-white dark:bg-[#090d16] border border-black/10 dark:border-white/10 rounded-[1rem] shadow-2xl backdrop-blur-md z-20 animate-float"
+                        >
+                            <div className="flex items-center gap-3">
+                                <div className="w-9 sm:w-11 h-9 sm:h-11 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                    <Briefcase size={20} />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-1">Academy</p>
-                                    <p className="text-sm font-black uppercase text-foreground">B.Sc. in CSE </p>
+                                    <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-0.5">Experience</p>
+                                    <p className="text-xs sm:text-sm font-black uppercase text-foreground">3+ Months</p>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                        </motion.div>
 
-                    <div ref={textRef} className="space-y-12 ">
-                        <div className="space-y-8 text-center lg:text-start">
-                            <div className="about-reveal inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-black/5 dark:border-white/5 bg-white/50 dark:bg-white/5 shadow-sm text-purple-600 dark:text-purple-400 text-[10px] font-black uppercase tracking-[0.2em]">
+                        {/* Academy Status Badge */}
+                        <motion.div 
+                            animate={{ y: [0, 6, 0] }}
+                            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                            className="absolute -bottom-6 -right-2 sm:-bottom-8 sm:-right-6 p-4 sm:p-6 bg-white dark:bg-[#090d16] border border-black/10 dark:border-white/10 rounded-[1rem] sm:rounded-[2.5rem] shadow-2xl backdrop-blur-md z-20 animate-float"
+                        >
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                    <Sparkles size={22} />
+                                </div>
+                                <div>
+                                    <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground mb-0.5">Academy</p>
+                                    <p className="text-xs sm:text-sm font-black uppercase text-foreground">B.Sc. in CSE</p>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+
+                    {/* Text Block */}
+                    <motion.div 
+                        initial={{ opacity: 0, x: 40 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                        className="space-y-8 text-center lg:text-left"
+                    >
+                        <div className="space-y-6">
+                            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-purple-500/20 bg-white/50 dark:bg-white/5 shadow-sm text-purple-600 dark:text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] mx-auto lg:mx-0">
                                 <User size={14} /> The Journey
                             </div>
-                            <h2 className="about-reveal text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9]">
+                            
+                            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] font-black tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-b from-black to-black/20  dark:from-white dark:to-white/20">
                                 About <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-blue-400">Me.</span>
                             </h2>
-                            <p className="about-reveal text-xl text-muted-foreground leading-relaxed font-bold text-left">
-                                 I'm Sharmin Akter Reka, a passionate Web Developer with a strong foundation in building responsive, scalable, and user-focused web applications. I specialize in React, Next.js, and modern technologies to create clean, high-performance interfaces. I enjoy solving real-world problems through efficient code, thoughtful design, and continuous learning. My goal is to deliver reliable software that provides both great user experience and business value.
+
+                            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-semibold">
+                                I'm Sharmin Akter Reka, a passionate Web Developer with 3+ months of hands-on professional web development experience. I specialize in React, Next.js, and modern MERN stack technologies to build responsive, scalable, and high-performance digital solutions. I enjoy solving real-world problems through clean code, modern UX design, and continuous learning.
                             </p>
                         </div>
 
-                        <div className="about-reveal grid grid-cols-1 sm:grid-cols-2 gap-10 ">
-                            <div className="group p-8 rounded-[2.5rem] bg-secondary/40 dark:bg-white/[0.02] border border-black/5 dark:border-white/5 hover:border-purple-500/30 transition-all duration-500 shadow-xl shadow-purple-500/5">
-                                <h4 className="font-black text-[10px] uppercase tracking-[0.3em] text-purple-600 dark:text-purple-400 mb-8 border-b border-black/5 dark:border-white/5 pb-4">Background</h4>
-                                <ul className="space-y-6">
-                                    <li className="flex items-start gap-4">
-                                        <div className="w-2.5 h-2.5 rounded-full bg-purple-600 mt-1.5 flex-shrink-0 shadow-lg shadow-purple-600/40" />
+                        {/* Cards Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                            <motion.div 
+                                whileHover={{ y: -4, scale: 1.02 }}
+                                transition={{ duration: 0.3 }}
+                                className="group p-5 sm:p-6 rounded-[2rem] bg-secondary/30 dark:bg-white/[0.03] border border-black/5 dark:border-white/10 hover:border-purple-500/40 transition-colors shadow-lg shadow-purple-500/5 text-left"
+                            >
+                                <h3 className="font-black text-[10px] uppercase tracking-[0.3em] text-purple-600 dark:text-purple-400 mb-3 border-b border-black/5 dark:border-white/10 pb-2.5">Experience</h3>
+                                <ul className="space-y-3">
+                                    <li className="flex items-start gap-2.5">
+                                        <div className="w-2.5 h-2.5 rounded-full bg-purple-600 mt-1 flex-shrink-0 shadow-lg shadow-purple-600/40" />
                                         <div>
-                                            <p className="text-xs font-black uppercase tracking-widest text-foreground">ISTT, Dhaka</p>
-                                            <p className="text-[10px] font-bold text-muted-foreground mt-1">Undergraduate Studies (2019-2025)</p>
+                                            <p className="text-xs font-black uppercase tracking-wider text-foreground">3+ Months</p>
+                                            <p className="text-[10px] font-bold text-muted-foreground mt-0.5">SM Technology</p>
                                         </div>
                                     </li>
                                 </ul>
-                            </div>
+                            </motion.div>
 
-                            <div className="group p-8 rounded-[2.5rem] bg-secondary/40 dark:bg-white/[0.02] border border-black/5 dark:border-white/5 hover:border-purple-500/30 transition-all duration-500 shadow-xl shadow-purple-500/5">
-                                <h4 className="font-black text-[10px] uppercase tracking-[0.3em] text-purple-600 dark:text-purple-400 mb-8 border-b border-black/5 dark:border-white/5 pb-4">Communication</h4>
-                                <ul className="space-y-6">
-                                    <li className="flex items-center gap-4 text-xs font-black uppercase tracking-widest text-foreground">
-                                        <div className="w-2.5 h-2.5 rounded-full bg-purple-600 flex-shrink-0 shadow-lg shadow-purple-600/40" />
+                            <motion.div 
+                                whileHover={{ y: -4, scale: 1.02 }}
+                                transition={{ duration: 0.3 }}
+                                className="group p-5 sm:p-6 rounded-[2rem] bg-secondary/30 dark:bg-white/[0.03] border border-black/5 dark:border-white/10 hover:border-purple-500/40 transition-colors shadow-lg shadow-purple-500/5 text-left"
+                            >
+                                <h3 className="font-black text-[10px] uppercase tracking-[0.3em] text-purple-600 dark:text-purple-400 mb-3 border-b border-black/5 dark:border-white/10 pb-2.5">Background</h3>
+                                <ul className="space-y-3">
+                                    <li className="flex items-start gap-2.5">
+                                        <div className="w-2.5 h-2.5 rounded-full bg-purple-600 mt-1 flex-shrink-0 shadow-lg shadow-purple-600/40" />
+                                        <div>
+                                            <p className="text-xs font-black uppercase tracking-wider text-foreground">ISTT, Dhaka</p>
+                                            <p className="text-[10px] font-bold text-muted-foreground mt-0.5">B.Sc in CSE (2019-2025)</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </motion.div>
+
+                            <motion.div 
+                                whileHover={{ y: -4, scale: 1.02 }}
+                                transition={{ duration: 0.3 }}
+                                className="group p-5 sm:p-6 rounded-[2rem] bg-secondary/30 dark:bg-white/[0.03] border border-black/5 dark:border-white/10 hover:border-purple-500/40 transition-colors shadow-lg shadow-purple-500/5 text-left"
+                            >
+                                <h3 className="font-black text-[10px] uppercase tracking-[0.3em] text-purple-600 dark:text-purple-400 mb-3 border-b border-black/5 dark:border-white/10 pb-2.5">Languages</h3>
+                                <ul className="space-y-2">
+                                    <li className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-foreground">
+                                        <div className="w-2 h-2 rounded-full bg-purple-600 flex-shrink-0 shadow-lg shadow-purple-600/40" />
                                         Bangla (Native)
                                     </li>
-                                    <li className="flex items-center gap-4 text-xs font-black uppercase tracking-widest text-foreground">
-                                        <div className="w-2.5 h-2.5 rounded-full bg-purple-600 flex-shrink-0 shadow-lg shadow-purple-600/40" />
+                                    <li className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-foreground">
+                                        <div className="w-2 h-2 rounded-full bg-purple-600 flex-shrink-0 shadow-lg shadow-purple-600/40" />
                                         English (Fluent)
                                     </li>
                                 </ul>
-                            </div>
+                            </motion.div>
                         </div>
-                    </div>
+                    </motion.div>
+
                 </div>
             </div>
         </section>
     );
 }
+
+

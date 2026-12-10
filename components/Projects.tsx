@@ -1,16 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { Github, Layers, ExternalLink, ArrowUpRight } from "lucide-react";
+import { Github, Layers, ExternalLink, ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
+import { motion } from "framer-motion";
+
 import image1 from "../public/projects/eshop.png";
 import image2 from "../public/projects/delivo.png";
 import image3 from "../public/projects/surveyswift.png";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
     {
@@ -44,7 +41,7 @@ const projects = [
         subtitle: "Survey & Polling Application",
         description: "A comprehensive survey platform designed to streamline survey operations. Includes dashboard analytics, admin verification, and secure payments.",
         features: ["Admin Verification System", "Stripe Payment Integration", "TanStack Query Data Fetching"],
-        tech: ["React.js", "TanStack Query", "Node.js", "Tailwind CSS", "Express.js",  "Firebase"],
+        tech: ["React.js", "TanStack Query", "Node.js", "Tailwind CSS", "Express.js", "Firebase"],
         links: {
             live: "https://polling-and-survey-client.web.app/",
             client: "https://github.com/Rika4698/polling-and-survey-application-client",
@@ -72,85 +69,51 @@ const techColors: { [key: string]: string } = {
     "Tailwind CSS": "text-[#06B6D4] bg-[#06B6D4]/10 border-[#06B6D4]/20",
     "Firebase": "text-[#FFCA28] bg-[#FFCA28]/10 border-[#FFCA28]/20",
     "TanStack Query": "text-[#FF4154] bg-[#FF4154]/10 border-[#FF4154]/20",
-    "Axios": "text-[#5A29E4] bg-[#5A29E4]/10 border-[#5A29E4]/20",
-    "Zustand": "text-[#443E38] dark:text-[#f8cbe8] bg-[#443E38]/10 dark:bg-[#f8cbe8]/10 border-[#443E38]/20 dark:border-[#f8cbe8]/20"
 };
 
 export function Projects() {
-    const sectionRef = useRef<HTMLDivElement>(null);
-    const animationsInitialized = useRef(false);
-
-    useEffect(() => {
-        if (animationsInitialized.current) return;
-        animationsInitialized.current = true;
-
-        const ctx = gsap.context(() => {
-            // Header Animation
-            gsap.from(".proj-header", {
-                scrollTrigger: {
-                    trigger: ".proj-header",
-                    start: "top 80%",
-                    toggleActions: "play none none reverse",
-                },
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                ease: "power2.out"
-            });
-
-            // Project Card Animation - Without tech tags animation
-            const cards = gsap.utils.toArray(".project-card");
-            cards.forEach((card: any) => {
-                gsap.from(card, {
-                    scrollTrigger: {
-                        trigger: card,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse",
-                    },
-                    y: 60,
-                    opacity: 0,
-                    duration: 0.8,
-                    ease: "power3.out"
-                });
-            });
-
-        }, sectionRef);
-
-        return () => {
-            ctx.revert();
-            animationsInitialized.current = false;
-        };
-    }, []);
-
     return (
-        <section id="projects" ref={sectionRef} className="py-32 px-6 relative bg-white dark:bg-[#020617]">
-            {/* Background elements */}
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[120px] -z-10" />
+        <section id="projects" className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-background">
+            {/* Ambient Background Lighting */}
+            <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[140px] pointer-events-none -z-10" />
 
-            <div className="max-w-7xl mx-auto">
-                <div className="proj-header text-center mb-24 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-purple-500/20 bg-white/50 dark:bg-white/5 backdrop-blur-md shadow-lg shadow-purple-500/10 text-purple-600 dark:text-purple-400 text-[11px] font-black uppercase tracking-[0.3em]">
-                        <Layers size={14} /> Masterpieces
+            <div className="max-w-7xl mx-auto z-10 relative">
+                <motion.div 
+                    initial={{ opacity: 0, y: -20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.7, ease: "easeOut" }}
+                    className="text-center mb-16 sm:mb-24 space-y-4"
+                >
+                    <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-purple-500/20 bg-white/60 dark:bg-white/5 backdrop-blur-md shadow-lg shadow-purple-500/5 text-purple-600 dark:text-purple-400 text-[10px] font-black uppercase tracking-[0.3em]">
+                        <Sparkles size={14} /> Masterpieces
                     </div>
-                    <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-b from-black to-black/20  dark:from-white dark:to-white/20">
-                        Featured <span className="text-purple-700 dark:text-purple-600">Projects.</span>
+                    <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-b from-black to-black/20  dark:from-white dark:to-white/20">
+                        Featured <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-blue-400">Projects.</span>
                     </h2>
-                    <p className="text-gray-500 dark:text-gray-400 font-medium text-lg max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-muted-foreground font-semibold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
                         Explore a selection of my best work, demonstrating my ability to solve complex problems with elegant code.
                     </p>
-                </div>
+                </motion.div>
 
-                <div className="space-y-24 md:space-y-32">
+                <div className="space-y-20 sm:space-y-32">
                     {projects.map((project, i) => (
-                        <div
+                        <motion.div
                             key={i}
-                            className={`project-card flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 xl:gap-20 items-center`}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                            className={`flex flex-col ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-16 items-center`}
                         >
-                            {/* Project Visual */}
-                            <div className="w-full lg:w-1/2 relative group">
-                                <div className="absolute inset-0 rotate-3 md:rotate-6 scale-95 group-hover:rotate-1 md:group-hover:rotate-3 group-hover:scale-100 transition-all duration-500 -z-10" />
-                                <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-2 border-black/5 dark:border-white/5 bg-purple-100 dark:bg-purple-950/20">
-                                    <div className="relative w-full aspect-[16/9.5] mt-4">
+                            {/* Project Visual Container */}
+                            <motion.div 
+                                whileHover={{ scale: 1.02 }}
+                                transition={{ duration: 0.4 }}
+                                className="w-full lg:w-1/2 relative group"
+                            >
+                                <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-2xl border border-black/10 dark:border-white/10 bg-purple-500/5 backdrop-blur-sm">
+                                    <div className="relative w-full aspect-[16/9.5]">
                                         <Image
                                             src={project.image}
                                             alt={project.title}
@@ -159,97 +122,99 @@ export function Projects() {
                                             className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                                             priority={i === 0}
                                         />
-                                        {/* Overlay on hover */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8 gap-3 md:gap-4">
+                                        {/* Overlay action links on hover */}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 sm:pb-8 gap-2 sm:gap-4 p-4">
                                             <a 
                                                 href={project.links.client} 
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="px-4 md:px-6 py-2 md:py-3 rounded-full bg-white text-black font-bold uppercase tracking-wider text-[10px] md:text-xs hover:scale-105 transition-transform flex items-center gap-2 shadow-lg"
+                                                className="px-4 py-2 sm:py-2.5 rounded-full bg-white text-black font-extrabold uppercase tracking-wider text-[10px] sm:text-xs hover:bg-gray-100 transition-all flex items-center gap-1.5 shadow-lg"
                                             >
-                                                <Github size={14} className="md:w-4 md:h-4" /> Client
+                                                <Github size={14} /> Client
                                             </a>
                                             <a 
                                                 href={project.links.server}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="px-4 md:px-6 py-2 md:py-3 rounded-full bg-white text-black font-bold uppercase tracking-wider text-[10px] md:text-xs hover:scale-105 transition-transform flex items-center gap-2 shadow-lg"
+                                                className="px-4 py-2 sm:py-2.5 rounded-full bg-white text-black font-extrabold uppercase tracking-wider text-[10px] sm:text-xs hover:bg-gray-100 transition-all flex items-center gap-1.5 shadow-lg"
                                             >
-                                                <Github size={14} className="md:w-4 md:h-4" /> Server
+                                                <Github size={14} /> Server
                                             </a>
                                             <a 
                                                 href={project.links.live}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="px-4 md:px-6 py-2 md:py-3 rounded-full bg-purple-600 text-white font-bold uppercase tracking-wider text-[10px] md:text-xs hover:scale-105 transition-transform flex items-center gap-2 shadow-lg"
+                                                className="px-4 py-2 sm:py-2.5 rounded-full bg-purple-600 text-white font-extrabold uppercase tracking-wider text-[10px] sm:text-xs hover:bg-purple-500 transition-all flex items-center gap-1.5 shadow-lg shadow-purple-600/30"
                                             >
-                                                <ExternalLink size={14} className="md:w-4 md:h-4" /> Live
+                                                <ExternalLink size={14} /> Live
                                             </a>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </motion.div>
 
                             {/* Project Details */}
-                            <div className="w-full lg:w-1/2 space-y-6 md:space-y-8">
-                                <div className="space-y-3 md:space-y-4">
-                                    <div className="flex items-center gap-3 md:gap-4">
-                                        <span className="text-6xl md:text-8xl font-black text-black/5 dark:text-white/5">
+                            <div className="w-full lg:w-1/2 space-y-5 sm:space-y-6">
+                                <div className="space-y-2">
+                                    <div className="flex items-center gap-3">
+                                        <span className="text-4xl sm:text-6xl font-black text-purple-600/20 dark:text-purple-400/20">
                                             0{i + 1}
                                         </span>
-                                        <h3 className="text-3xl md:text-4xl lg:text-5xl wh font-black uppercase tracking-tight leading-tight">
+                                        <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
                                             {project.title}
                                         </h3>
                                     </div>
-                                    <p className="text-base md:text-xl font-bold text-purple-600 dark:text-purple-400 font-mono">
+                                    <p className="text-sm sm:text-base font-extrabold text-purple-600 dark:text-purple-400 font-mono uppercase tracking-wide">
                                         {project.subtitle}
                                     </p>
                                 </div>
 
-                                <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-medium">
+                                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-semibold">
                                     {project.description}
                                 </p>
 
-                                <div className="space-y-3 md:space-y-4">
-                                    <h4 className="text-xs md:text-sm font-black uppercase tracking-widest text-foreground/80">Key Features</h4>
+                                <div className="space-y-2.5">
+                                    <h4 className="text-xs font-black uppercase tracking-widest text-foreground/80">Key Features</h4>
                                     <ul className="grid grid-cols-1 gap-2">
                                         {project.features.map((feature, idx) => (
-                                            <li key={idx} className="flex items-start gap-3 text-sm md:text-base font-medium text-muted-foreground">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-2 flex-shrink-0" />
+                                            <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-muted-foreground">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-purple-600 mt-1.5 flex-shrink-0 shadow-sm" />
                                                 <span>{feature}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
 
-                                {/* Tech Tags - NO ANIMATION CLASS */}
-                                <div className="flex flex-wrap gap-2 pt-2 md:pt-4">
+                                {/* Tech Pills */}
+                                <div className="flex flex-wrap gap-2 pt-2">
                                     {project.tech.map((tag, idx) => {
-                                        const colorClass = techColors[tag] || "text-foreground/70 bg-secondary dark:bg-white/5 border-black/5 dark:border-white/5";
+                                        const colorClass = techColors[tag] || "text-foreground/80 bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/10";
                                         return (
-                                            <span 
+                                            <motion.span 
                                                 key={idx} 
-                                                className={`px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl border ${colorClass} text-[10px] md:text-xs font-bold uppercase tracking-wider transition-all hover:scale-105 cursor-default`}
+                                                whileHover={{ scale: 1.05, y: -2 }}
+                                                className={`px-3 py-1.5 rounded-xl border ${colorClass} text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm cursor-default`}
                                             >
                                                 {tag}
-                                            </span>
+                                            </motion.span>
                                         );
                                     })}
                                 </div>
 
-                                <div className="pt-4 md:pt-6 flex items-center gap-4">
-                                    <a 
+                                <div className="pt-2 flex items-center gap-4">
+                                    <motion.a 
+                                        whileHover={{ x: 4 }}
                                         href={project.links.live}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group inline-flex items-center gap-2 md:gap-3 text-base md:text-lg font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-500 transition-colors"
+                                        className="inline-flex items-center gap-2 text-sm sm:text-base font-black uppercase tracking-widest text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
                                     >
-                                        Live Preview
-                                        <ArrowUpRight strokeWidth={3} size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                                    </a>
+                                        Live Experience
+                                        <ArrowUpRight strokeWidth={2.5} size={18} />
+                                    </motion.a>
                                 </div>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

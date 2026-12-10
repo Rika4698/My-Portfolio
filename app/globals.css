@@ -33,15 +33,17 @@
 /* Base Styles */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  transition: background-color 0.5s ease, color 0.5s ease;
+  transition: background-color 0.4s ease, color 0.4s ease;
   overflow-x: hidden;
-  overflow-y: scroll;
+  overflow-y: auto;
   min-height: 100vh;
+  width: 100%;
 }
 
 /* Premium Background Effects */
@@ -54,25 +56,22 @@ body::before {
   height: 100%;
   pointer-events: none;
   z-index: -20;
-}
-
-body::before {
   background:
-    radial-gradient(circle at 0% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
-    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.06) 0%, transparent 60%),
+    radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 90% 90%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
     var(--background);
 }
 
 .dark body::before {
   background:
-    radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
     var(--background);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -82,69 +81,52 @@ body::before {
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 20px;
-  border: 3px solid var(--background);
+  border: 2px solid var(--background);
 }
 
 .dark ::-webkit-scrollbar-thumb {
   background: #334155;
 }
 
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
   }
-
   50% {
-    transform: translateY(-15px);
+    transform: translateY(-10px) rotate(1deg);
   }
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: floatSmooth 5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes blink {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    transform: scale(0.95);
-    opacity: 0;
-  }
-
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .animate-blink {
   animation: blink 1s step-end infinite;
 }
 
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 ::selection {
   background-color: var(--primary);
   color: white;
 }
-
