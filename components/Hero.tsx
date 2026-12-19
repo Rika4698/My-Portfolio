@@ -217,7 +217,7 @@ export function Hero() {
                                 }}
                             />
                             <Image
-                                src="https://i.ibb.co.com/60xWLW5r/profiles.png"
+                                src="/profiles.png"
                                 alt="Sharmin Akter Reka"
                                 fill
                                 className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
