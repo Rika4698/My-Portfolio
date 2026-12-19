@@ -23,7 +23,7 @@ export function About() {
 
                         <div className="relative aspect-square rounded-[2.5rem] sm:rounded-[3.5rem] overflow-hidden border border-black/10 dark:border-white/10 shadow-2xl bg-purple-500/5 backdrop-blur-sm">
                             <Image
-                                src="https://i.ibb.co.com/60xWLW5r/profiles.png"
+                                src="/profiles.png"
                                 alt="About Sharmin Akter Reka"
                                 fill
                                 className="object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
