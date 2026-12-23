@@ -193,16 +193,16 @@ export function Experience() {
                     className="text-center mb-16 sm:mb-24 space-y-4"
                 >
                     <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-blue-500/25 bg-white/80 dark:bg-white/5 backdrop-blur-md shadow-lg shadow-blue-500/5 text-blue-600 dark:text-sky-400 text-[10px] font-black uppercase tracking-[0.3em]">
-                        <Sparkles size={14} /> Career Journey
+                        <Briefcase size={14} /> Career Journey
                     </div>
                     <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-900/35 dark:from-white dark:to-white/25">
                         Work{" "}
-                        <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-400 dark:to-cyan-300">
+                        <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-blue-500 dark:to-cyan-300">
                             Experience.
                         </span>
                     </h2>
                     <p className="text-slate-600 dark:text-slate-300 font-semibold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                        Hands-on industry experience shipping responsive, animation-rich production interfaces.
+                        Hands-on industry experience web responsive, production interfaces.
                     </p>
                 </motion.div>
 
@@ -303,7 +303,7 @@ export function Experience() {
                                 <div className="space-y-3 pt-2">
                                     <div className="flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
                                         <Code2 size={14} className="text-blue-500" />
-                                        <span>Technologies &amp; Craft</span>
+                                        <span>Technologies</span>
                                     </div>
 
                                     <div className="flex flex-wrap gap-2.5 sm:gap-3">
