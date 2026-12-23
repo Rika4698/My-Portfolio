@@ -372,7 +372,7 @@ export function Skills() {
                         </span>
                     </h2>
                     <p className="text-slate-600 dark:text-slate-300 font-semibold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                        Production-ready technologies, modern tooling, and engineering fundamentals across the full stack.
+                        Production-ready technologies, and fundamentals across the full stack.
                     </p>
                 </motion.div>
 
@@ -429,6 +429,24 @@ export function Skills() {
                                     transition={{ duration: 0.6, delay: catIdx * 0.05 }}
                                     className="lg:col-span-4 flex items-start gap-4"
                                 >
+                                    <div className="relative w-14 h-14 sm:w-[60px] sm:h-[60px] flex items-center justify-center flex-shrink-0 [perspective:600px]">
+
+                                    {/* Mini Tilted Orbital Ring */}
+                                        {!shouldReduceMotion && (
+                                            <motion.span
+                                                aria-hidden="true"
+                                                animate={{ rotateZ: 360 }}
+                                                transition={{
+                                                    duration: 8 + catIdx * 1.5,
+                                                    repeat: Infinity,
+                                                    ease: "linear",
+                                                }}
+                                                style={{ transform: "rotateX(65deg)" }}
+                                                className="absolute inset-0 rounded-full border border-dashed border-sky-400/55 "
+                                            />
+                                        )}
+
+
                                     <motion.div
                                         whileHover={
                                             shouldReduceMotion
@@ -436,12 +454,13 @@ export function Skills() {
                                                 : { scale: 1.08 }
                                         }
                                         transition={{ type: "spring", stiffness: 260, damping: 18 }}
-                                        className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br ${category.accentGradient} p-[1.5px] shadow-lg flex-shrink-0 [perspective:600px]`}
+                                        className={`w-11 h-11 sm:w-13 sm:h-13 rounded-full bg-gradient-to-br ${category.accentGradient} p-[1.5px] shadow-lg flex-shrink-0 [perspective:600px]`}
                                     >
                                         <div className="w-full h-full rounded-full bg-white dark:bg-[#090d16] flex items-center justify-center">
                                             <category.icon size={22} className={category.accentText} />
                                         </div>
                                     </motion.div>
+                                    </div>
 
                                     <div className="space-y-1.5">
                                         
