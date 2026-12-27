@@ -130,3 +130,42 @@ body::before {
   background-color: var(--primary);
   color: white;
 }
+
+
+
+/* CSS animations start at first paint, without waiting for React hydration */
+@property --loader-p { syntax: "<integer>"; initial-value: 0; inherits: false; }
+
+.loader-root { --loader-time: 0.8s; }
+html:has(.loader-root), html:has(.loader-root) body { overflow: hidden; }
+
+.loader-ring { animation: loader-spin linear infinite; }
+@keyframes loader-spin {
+    from { transform: rotateX(74deg) scale(var(--s)) rotateZ(0deg); }
+    to   { transform: rotateX(74deg) scale(var(--s)) rotateZ(360deg); }
+}
+
+.loader-float { animation: loader-float 3.2s ease-in-out infinite; }
+@keyframes loader-float { 50% { transform: translateY(-5px); } }
+
+.loader-bar { animation: loader-bar var(--loader-time) linear both; }
+@keyframes loader-bar {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+}
+
+.loader-count { counter-reset: p var(--loader-p); animation: loader-count var(--loader-time) linear both; }
+.loader-count::after { content: counter(p); }
+@keyframes loader-count { from { --loader-p: 0; } to { --loader-p: 100; } }
+
+.loader-stage { position: absolute; inset: 0; opacity: 0; animation: var(--loader-time) steps(1, end) both; }
+@keyframes loader-s1 { 0% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes loader-s2 { 0% { opacity: 0; } 30% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes loader-s3 { 0% { opacity: 0; } 65% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes loader-s4 { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-root { --loader-time: 0.3s; }
+    .loader-ring { animation: none; transform: rotateX(74deg) scale(var(--s)); }
+    .loader-float { animation: none; }
+}
