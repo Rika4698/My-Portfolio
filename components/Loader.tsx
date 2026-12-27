@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+
 
 const STARS = [
     { top: "10%", left: "14%", size: 2, delay: "0s" },
@@ -25,44 +26,35 @@ const RINGS = [
     { scale: 1, duration: 20, reverse: false, dot: "bg-blue-300" },
 ];
 
-function getStatus(progress: number) {
-    if (progress < 30) return "Initializing orbit";
-    if (progress < 65) return "Loading projects & craft";
-    if (progress < 100) return "Finalizing telemetry";
-    return "Ready for launch";
-}
+const STAGES = [
+    "Initializing orbit",
+    "Loading projects & craft",
+    "Finalizing telemetry",
+    "Ready for launch",
+];
 
 export function Loader() {
-    const [progress, setProgress] = useState(0);
     const [done, setDone] = useState(false);
     const reduceMotion = useReducedMotion();
-    const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+    const barRef = useRef<HTMLDivElement>(null);
 
-    // Drive the progress counter and lock page scroll while loading.
+    // Wait for the CSS progress bar to finish (it may already have), then reveal the site.
     useEffect(() => {
-        document.body.style.overflow = "hidden";
-        intervalRef.current = setInterval(() => {
-            setProgress((prev) =>
-                Math.min(prev + (reduceMotion ? 34 : Math.floor(Math.random() * 9) + 7), 100)
-            );
-        }, 90);
+        let cancelled = false;
+        let timeout: ReturnType<typeof setTimeout> | undefined;
+        const animations = barRef.current?.getAnimations() ?? [];
+
+        Promise.all(animations.map((a) => a.finished))
+            .then(() => {
+                if (!cancelled) timeout = setTimeout(() => setDone(true), 100);
+            })
+            .catch(() => {});
 
         return () => {
-            if (intervalRef.current) clearInterval(intervalRef.current);
-            document.body.style.overflow = "";
+            cancelled = true;
+            clearTimeout(timeout);
         };
-    }, [reduceMotion]);
-
-    // Once complete: stop the counter, wait a beat, then reveal the site.
-    useEffect(() => {
-        if (progress < 100) return;
-        if (intervalRef.current) clearInterval(intervalRef.current);
-        const timeout = setTimeout(() => {
-            setDone(true);
-            document.body.style.overflow = "";
-        }, 520);
-        return () => clearTimeout(timeout);
-    }, [progress]);
+    }, []);
 
     return (
         <AnimatePresence>
@@ -70,16 +62,14 @@ export function Loader() {
                 <motion.div
                     key="loader"
                     role="status"
-                    aria-live="polite"
-                    aria-label={`Loading portfolio, ${progress}%`}
-                    initial={{ opacity: 1 }}
+                    aria-label="Loading portfolio"
                     exit={
                         reduceMotion
                             ? { opacity: 0 }
-                            : { opacity: 0, scale: 1.12, filter: "blur(10px)" }
+                            : { opacity: 0, scale: 1.04 }
                     }
-                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                    className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#020617] text-white"
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="loader-root fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#020617] text-white"
                 >
                     {/* Deep-space atmosphere */}
                     <div
@@ -119,25 +109,25 @@ export function Loader() {
                             />
 
                             {RINGS.map((ring, i) => (
-                                <motion.div
+                                <div
                                     key={i}
                                     aria-hidden="true"
-                                    className="absolute h-full w-full rounded-full border border-sky-400/40"
-                                    style={{ rotateX: 74, scale: ring.scale }}
-                                    animate={reduceMotion ? undefined : { rotateZ: ring.reverse ? -360 : 360 }}
-                                    transition={{ duration: ring.duration, repeat: Infinity, ease: "linear" }}
+                                    className="loader-ring absolute h-full w-full rounded-full border border-sky-400/40"
+                                    style={{
+                                        "--s": ring.scale,
+                                        animationDuration: `${ring.duration}s`,
+                                        animationDirection: ring.reverse ? "reverse" : "normal",
+                                    } as CSSProperties}
                                 >
                                     <span
                                         className={`absolute -top-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full ${ring.dot} shadow-[0_0_10px_rgba(125,211,252,0.95)]`}
                                     />
-                                </motion.div>
+                                </div>
                             ))}
 
                             {/* Glowing core with initials */}
-                            <motion.div
-                                animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
-                                transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-                                className="relative flex h-[84px] w-[84px] items-center justify-center rounded-full p-[2px] shadow-[0_0_40px_rgba(56,189,248,0.55)]"
+                            <div
+                                className="loader-float relative flex h-[84px] w-[84px] items-center justify-center rounded-full p-[2px] shadow-[0_0_40px_rgba(56,189,248,0.55)]"
                                 style={{
                                     background:
                                         "conic-gradient(from 210deg, #38bdf8, #2563eb, #06b6d4, #38bdf8)",
@@ -149,7 +139,7 @@ export function Loader() {
                                         SR
                                     </span>
                                 </div>
-                            </motion.div>
+                            </div>
                         </div>
 
                         <p className="mb-1 text-[10px] font-black uppercase tracking-[0.4em] text-sky-300/80">
@@ -160,30 +150,28 @@ export function Loader() {
                         </p>
 
                         {/* Counter */}
-                        <div className="mb-4 flex items-baseline gap-1 font-mono tabular-nums">
-                            <span className="bg-gradient-to-b from-white to-sky-200 bg-clip-text text-5xl font-black text-transparent sm:text-6xl">
-                                {progress}
-                            </span>
+                        <div aria-hidden="true" className="mb-4 flex items-baseline gap-1 font-mono tabular-nums">
+                            <span className="loader-count text-5xl font-black text-sky-100 sm:text-6xl" />
                             <span className="text-lg font-bold text-sky-400">%</span>
                         </div>
 
                         {/* Progress bar */}
                         <div
-                            role="progressbar"
-                            aria-valuemin={0}
-                            aria-valuemax={100}
-                            aria-valuenow={progress}
+                            aria-hidden="true"
                             className="relative h-1.5 w-full max-w-[260px] overflow-hidden rounded-full bg-white/10"
                         >
-                            <motion.div
-                                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300 shadow-[0_0_14px_rgba(56,189,248,0.8)]"
-                                animate={{ width: `${progress}%` }}
-                                transition={{ duration: 0.2, ease: "easeOut" }}
+                            <div
+                                ref={barRef}
+                                className="loader-bar absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-300 shadow-[0_0_14px_rgba(56,189,248,0.8)]"
                             />
                         </div>
 
-                        <p className="mt-5 h-4 text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
-                            {getStatus(progress)}
+                        <p aria-hidden="true" className="relative mt-5 h-4 w-full text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+                            {STAGES.map((label, i) => (
+                                <span key={label} className="loader-stage" style={{ animationName: `loader-s${i + 1}` }}>
+                                    {label}
+                                </span>
+                            ))}
                         </p>
                     </div>
                 </motion.div>
