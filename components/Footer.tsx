@@ -219,9 +219,13 @@ export function Footer() {
                     className="mt-16 w-full overflow-hidden sm:mt-20"
                 >
                     <motion.p
-                        whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+                        whileHover={
+                            shouldReduceMotion
+                                ? undefined
+                                : { rotateX: 8, scale: 1.02 }
+                        }
                         transition={{ type: "spring", stiffness: 220, damping: 20 }}
-                        className="select-none bg-gradient-to-b from-slate-900/25 to-transparent bg-clip-text text-center text-[11vw] font-black leading-none tracking-tighter text-transparent dark:from-white/25 sm:text-[9vw] md:text-[7.5vw]"
+                        className="select-none bg-gradient-to-b from-slate-900/25 to-transparent bg-clip-text text-center text-[11vw] font-black leading-none tracking-tighter text-transparent dark:from-white/25 sm:text-[9vw] md:text-[7.5vw] hover:from-blue-600 hover:to-cyan-500 dark:hover:from-blue-400 dark:hover:to-cyan-300 transition-all duration-500"
                     >
                         SHARMIN AKTER REKA
                     </motion.p>
