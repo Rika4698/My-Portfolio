@@ -249,16 +249,16 @@ const projects = [
     {
         title: "EShop",
         subtitle: "Modern E-Commerce Platform",
-        category: "Full-Stack • Multi-Vendor",
+        category: "Full-Stack",
         domain: "eshop-frontend-website.vercel.app",
         accentGradient: "from-blue-600 to-cyan-500",
         glowColor: "rgba(37, 99, 235, 0.28)",
         description:
-            "A multi-vendor e-commerce platform built with real-time inventory, advanced filtering, and secure payments. Features role-based access control for Customers, Vendors, and Admins.",
+            "A production multi-vendor marketplace engineered with real-time inventory, smart category filtering, and secure online checkout. Implements strict role-based workflows for Customers, Vendors, and Admins.",
         features: [
-            "JWT Auth & RBAC",
-            "Product Management with Image Uploads",
-            "Payment Gateway Integration",
+            "JWT Authentication & 3-Tier RBAC (Customer, Vendor, Admin)",
+            "Product Management Dashboard with Cloud Image Uploads",
+            "Secure Payment Gateway & Automated Nodemailer Receipts",
         ],
         tech: [
             "Next.js",
@@ -282,16 +282,16 @@ const projects = [
     {
         title: "Delivo",
         subtitle: "Delivery Management System",
-        category: "Full-Stack • Logistics",
+        category: "Full-Stack",
         domain: "delivo-beryl.vercel.app",
         accentGradient: "from-sky-500 to-blue-700",
         glowColor: "rgba(14, 165, 233, 0.28)",
         description:
-            "A role-based web application facilitating secure and efficient parcel delivery management. Includes tracking, status updates, and proper delivery workflows.",
+            "A role-based logistics platform built for fast, traceable parcel delivery. Connects senders, receivers, and operations admins with transparent status lifecycles and instant booking controls.",
         features: [
-            "Role-based Access (Admin, Sender, Receiver)",
-            "Real-time Parcel Tracking",
-            "Status Update Workflow",
+            "Role-Based Access Control (Admin, Sender, Receiver)",
+            "Real-Time Parcel Tracking & Delivery History Timeline",
+            "Structured Status Update Workflow & Validation APIs",
         ],
         tech: [
             "React.js",
@@ -316,18 +316,18 @@ const projects = [
     {
         title: "Survey Swift",
         subtitle: "Survey & Polling Application",
-        category: "Full-Stack • Analytics",
+        category: "Full-Stack",
         domain: "polling-and-survey-client.web.app",
         accentGradient: "from-cyan-500 to-blue-600",
         glowColor: "rgba(6, 182, 212, 0.28)",
         description:
-            "A comprehensive survey platform designed to streamline survey operations. Includes dashboard analytics, admin verification, and secure payments.",
+            "A streamlined polling and survey platform supporting creator workflows, admin verification, paid Pro memberships, and responsive analytics dashboards for fast data collection.",
         features: [
-            "Admin Verification System",
-            "Stripe Payment Integration",
-            "TanStack Query Data Fetching",
+            "Admin Verification & Moderation Control Panel",
+            "Stripe Payment Integration for Pro Membership",
+            "Optimized Caching & Fetching with TanStack Query",
         ],
-        tech: ["React.js", "TanStack Query", "Node.js", "Tailwind CSS", "Express.js", "Firebase"],
+        tech: ["React.js", "TanStack Query", "Node.js", "Tailwind CSS", "Express.js", "Firebase", "MongoDB"],
         links: {
             live: "https://polling-and-survey-client.web.app/",
             client: "https://github.com/Rika4698/polling-and-survey-application-client",
@@ -380,7 +380,7 @@ export function Projects() {
                 </motion.div>
 
                 {/* Proof strip */}
-                <motion.div
+                {/* <motion.div
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.4 }}
@@ -397,7 +397,7 @@ export function Projects() {
                             </p>
                         </div>
                     ))}
-                </motion.div>
+                </motion.div> */}
 
                 {/* Projects */}
                 <div className="space-y-20 sm:space-y-28 lg:space-y-32">
