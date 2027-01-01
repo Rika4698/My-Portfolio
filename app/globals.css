@@ -169,3 +169,13 @@ html:has(.loader-root), html:has(.loader-root) body { overflow: hidden; }
     .loader-ring { animation: none; transform: rotateX(74deg) scale(var(--s)); }
     .loader-float { animation: none; }
 }
+
+
+/* mouse pointer */
+html.cosmic-cursor,
+html.cosmic-cursor * {
+  cursor: none !important;
+}
+html.cosmic-cursor :is(input, textarea, select) {
+  cursor: auto !important;
+}
