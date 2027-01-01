@@ -9,6 +9,7 @@ import { WhyHireMe } from "@/components/WhyHireMe";
 import { Education } from "@/components/Education";
 import { Footer } from "@/components/Footer";
 import { Loader } from "@/components/Loader";
+import { ClientReviews } from "@/components/ClientReviews";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Experience />
         <Education />
         <Projects />
+        <ClientReviews/>
         <WhyHireMe />
         <Contact />
       </div>

@@ -235,7 +235,7 @@ export function About() {
                             <motion.div
                                 animate={shouldReduceMotion ? undefined : { y: [0, -6, 0] }}
                                 transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-                                className="absolute top-2 -right-3 sm:top-4 sm:-right-6 z-20 flex items-center gap-2.5 pl-2 pr-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-full bg-white/95 dark:bg-[#090d16]/95 border border-blue-500/35 shadow-[0_16px_36px_-10px_rgba(37,99,235,0.38)] backdrop-blur-xl"
+                                className="absolute top-2 -right-6 sm:top-4 sm:-right-6 z-20 flex items-center gap-2.5 pl-2 pr-3.5 sm:pr-4 py-1.5 sm:py-2 rounded-full bg-white/95 dark:bg-[#090d16]/95 border border-blue-500/35 shadow-[0_16px_36px_-10px_rgba(37,99,235,0.38)] backdrop-blur-xl"
                             >
                                 <span className="flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-md flex-shrink-0">
                                     <Briefcase size={15} />

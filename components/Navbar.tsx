@@ -218,7 +218,8 @@ const navLinks = [
     { name: "Experience", href: "#experience", id: "experience" },
     { name: "Education", href: "#education", id: "education" },
     { name: "Projects", href: "#projects", id: "projects" },
-    { name: "Hire-Me", href: "#hire-me", id: "hire-me" },
+    // { name: "Hire-Me", href: "#hire-me", id: "hire-me" },
+    { name: "Reviews", href: "#reviews", id: "reviews" },
     { name: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -251,7 +252,8 @@ export function Navbar() {
                 "experience",
                 "education",
                 "projects",
-                "hire-me",
+                // "hire-me",
+                "reviews",
                 "contact",
             ];
             let current = "/";
