@@ -43,7 +43,7 @@ const clientReviews: ClientReview[] = [
         platform: "Direct Client",
         projectType: "Full-Stack Web Application",
         rating: 5,
-        imageUrl: "",
+        imageUrl: "/certificate/NGPC.jpeg",
         alt: "Client review screenshot 1 for Sharmin Akter Reka",
     },
     {
@@ -265,7 +265,7 @@ export function ClientReviews() {
                         </div>
 
                         <h2 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter uppercase bg-clip-text text-transparent bg-gradient-to-b from-slate-900 to-slate-900/35 dark:from-white dark:to-sky-200/35">
-                            Previous Client{" "}
+                            Client{" "}
                             <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-400 dark:from-blue-400 dark:via-sky-300 dark:to-cyan-300">
                                 Reviews.
                             </span>
