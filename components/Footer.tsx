@@ -139,7 +139,8 @@ const footerLinks = [
     { name: "Experience", href: "#experience" },
     { name: "Education", href: "#education" },
     { name: "Projects", href: "#projects" },
-    { name: "Why Me", href: "#hire-me" },
+    // { name: "Why Me", href: "#hire-me" },
+    { name: "Reviews", href: "#reviews" },
     { name: "Contact", href: "#contact" },
 ];
 
