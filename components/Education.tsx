@@ -294,7 +294,7 @@ const certificationItems: EducationItem[] = [
         location: "Online",
         period: "2023",
         status: "Certified",
-        certificateUrl: "https://i.ibb.co.com/nqg35Y15/PH-certificate.jpg",
+        certificateUrl: "/course/PH.jpg",
         icon: Award,
         color: "text-emerald-600 dark:text-emerald-400",
         bg: "bg-emerald-500/10 dark:bg-emerald-500/15",
@@ -307,7 +307,7 @@ const certificationItems: EducationItem[] = [
         location: "Online",
         period: "2025",
         status: "Certified",
-        certificateUrl: "https://i.ibb.co.com/mFY56n4p/PH2-certificate.png",
+        certificateUrl: "/course/PH2.png",
         icon: Award,
         color: "text-blue-600 dark:text-blue-400",
         bg: "bg-blue-500/10 dark:bg-blue-500/15",
@@ -333,7 +333,7 @@ const activitiesData: ActivityItem[] = [
         accentBorder: "border-sky-500/25",
         gradientFrom: "from-sky-600",
         gradientTo: "to-cyan-600",
-        certificateUrl: "",
+        certificateUrl: "/certificate/NGPC.jpeg",
     },
     {
         id: "icpc-2023",
@@ -351,7 +351,7 @@ const activitiesData: ActivityItem[] = [
         accentBorder: "border-blue-500/25",
         gradientFrom: "from-blue-600",
         gradientTo: "to-blue-600",
-        certificateUrl: "",
+        certificateUrl: "/certificate/ICPC.jpeg",
     },
 ];
 
