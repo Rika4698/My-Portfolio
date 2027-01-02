@@ -173,7 +173,7 @@ export function Experience() {
     return (
         <section
             id="experience"
-            className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-slate-50/40 dark:bg-[#020617]"
+            className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-transparent"
         >
             {/* 3D Perspective Grid & Ambient Lighting */}
             <div

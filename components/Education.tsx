@@ -387,7 +387,7 @@ export function Education() {
         <>
             <section
                 id="education"
-                className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-secondary/20 dark:bg-[#020617]/50"
+                className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-transparent"
             >
                 {/* 3D Depth Ambient Lighting & Grid */}
                 <div className="absolute top-12 left-0 w-96 h-96 bg-sky-600/10 dark:bg-sky-500/10 rounded-full blur-[150px] pointer-events-none -z-10" />
@@ -818,15 +818,7 @@ export function Education() {
                                                             </div>
                                                         </div>
 
-                                                        <button type="button"  onClick={() =>
-                                                item.certificateUrl &&
-                                                setModalData({
-                                                    title: item.degree,
-                                                    subtitle: `${item.institution} • ${item.period}`,
-                                                    badge: item.status,
-                                                    imageUrl: item.certificateUrl,
-                                                })
-                                            } className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors flex-shrink-0 shadow-md shadow-sky-600/20">
+                                                        <button type="button"   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors flex-shrink-0 shadow-md shadow-sky-600/20">
                                                             Preview
                                                             <ExternalLink size={12} />
                                                         </button>

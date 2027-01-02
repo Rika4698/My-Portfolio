@@ -37,7 +37,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-purple-500/30`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-blue-500/30`}
       >
         <ThemeProvider
           attribute="class"

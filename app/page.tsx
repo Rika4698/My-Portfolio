@@ -10,10 +10,12 @@ import { Education } from "@/components/Education";
 import { Footer } from "@/components/Footer";
 import { Loader } from "@/components/Loader";
 import { ClientReviews } from "@/components/ClientReviews";
+import { SpaceBackdrop } from "@/components/SpaceBackdrop";
 
 export default function Home() {
   return (
     <main className="relative min-h-screen bg-transparent text-foreground selection:bg-blue-500/30 overflow-x-hidden">
+      <SpaceBackdrop/>
       <Loader />
       <Navbar />
       <Hero />

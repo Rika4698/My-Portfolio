@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 
-@theme {
+/* @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-  /* Tailwind 4 Color Definitions */
+
   --color-background: #fdfbff;
   --color-foreground: #020617;
   --color-muted-foreground: #475569;
@@ -30,7 +30,7 @@
   --primary: #a78bfa;
 }
 
-/* Base Styles */
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
@@ -46,7 +46,7 @@ body {
   width: 100%;
 }
 
-/* Premium Background Effects */
+
 body::before {
   content: "";
   position: fixed;
@@ -67,6 +67,313 @@ body::before {
     radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
     radial-gradient(circle at 90% 90%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
     var(--background);
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+  border: 2px solid var(--background);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: floatSmooth 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: white;
+}
+
+
+
+
+@property --loader-p { syntax: "<integer>"; initial-value: 0; inherits: false; }
+
+.loader-root { --loader-time: 0.8s; }
+html:has(.loader-root), html:has(.loader-root) body { overflow: hidden; }
+
+.loader-ring { animation: loader-spin linear infinite; }
+@keyframes loader-spin {
+    from { transform: rotateX(74deg) scale(var(--s)) rotateZ(0deg); }
+    to   { transform: rotateX(74deg) scale(var(--s)) rotateZ(360deg); }
+}
+
+.loader-float { animation: loader-float 3.2s ease-in-out infinite; }
+@keyframes loader-float { 50% { transform: translateY(-5px); } }
+
+.loader-bar { animation: loader-bar var(--loader-time) linear both; }
+@keyframes loader-bar {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(0); }
+}
+
+.loader-count { counter-reset: p var(--loader-p); animation: loader-count var(--loader-time) linear both; }
+.loader-count::after { content: counter(p); }
+@keyframes loader-count { from { --loader-p: 0; } to { --loader-p: 100; } }
+
+.loader-stage { position: absolute; inset: 0; opacity: 0; animation: var(--loader-time) steps(1, end) both; }
+@keyframes loader-s1 { 0% { opacity: 1; } 30%, 100% { opacity: 0; } }
+@keyframes loader-s2 { 0% { opacity: 0; } 30% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes loader-s3 { 0% { opacity: 0; } 65% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes loader-s4 { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-root { --loader-time: 0.3s; }
+    .loader-ring { animation: none; transform: rotateX(74deg) scale(var(--s)); }
+    .loader-float { animation: none; }
+} */
+
+
+:root {
+  --background: #f5f9ff;
+  --foreground: #020617;
+  --muted-foreground: #475569;
+  --primary: #2563eb;
+  --secondary: #eaf2ff;
+  --accent: #dbeafe;
+  --tw-background: 245 249 255;
+  --tw-foreground: 2 6 23;
+  --tw-muted-foreground: 71 85 105;
+  --tw-primary: 37 99 235;
+  --tw-secondary: 234 242 255;
+  --tw-accent: 219 234 254;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --muted-foreground: #94a3b8;
+  --primary: #60a5fa;
+  --secondary: #0b1730;
+  --accent: #0f2349;
+  --tw-background: 2 6 23;
+  --tw-foreground: 248 250 252;
+  --tw-muted-foreground: 148 163 184;
+  --tw-primary: 96 165 250;
+  --tw-secondary: 11 23 48;
+  --tw-accent: 15 35 73;
+  color-scheme: dark;
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Global Deep-Space Blue Atmospheric Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -20;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(14, 165, 233, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 78% 85%, rgba(6, 182, 212, 0.07) 0%, transparent 48%),
+    var(--background);
+}
+
+.dark body::before {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(37, 99, 235, 0.18) 0%, transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(14, 165, 233, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 62%, rgba(30, 58, 138, 0.16) 0%, transparent 55%),
+    radial-gradient(circle at 82% 88%, rgba(6, 182, 212, 0.11) 0%, transparent 45%),
+    linear-gradient(180deg, #020617 0%, #03091f 52%, #020617 100%);
+}
+
+/* Space Backdrop Layers */
+.space-nebula-layer {
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 30%, rgba(37, 99, 235, 0.05), transparent 70%),
+    radial-gradient(ellipse 55% 38% at 82% 68%, rgba(6, 182, 212, 0.05), transparent 72%);
+  animation: nebulaDrift 22s ease-in-out infinite alternate;
+}
+
+.dark .space-nebula-layer {
+  background:
+    radial-gradient(ellipse 62% 42% at 22% 28%, rgba(37, 99, 235, 0.12), transparent 70%),
+    radial-gradient(ellipse 56% 38% at 80% 66%, rgba(14, 165, 233, 0.09), transparent 72%),
+    radial-gradient(ellipse 40% 26% at 50% 92%, rgba(56, 189, 248, 0.08), transparent 70%);
+}
+
+.space-starfield {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(37, 99, 235, 0.55) 100%, transparent),
+    radial-gradient(1px 1px at 38% 68%, rgba(14, 165, 233, 0.5) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 66% 18%, rgba(56, 189, 248, 0.5) 100%, transparent),
+    radial-gradient(1px 1px at 84% 52%, rgba(96, 165, 250, 0.5) 100%, transparent),
+    radial-gradient(1px 1px at 26% 88%, rgba(37, 99, 235, 0.45) 100%, transparent),
+    radial-gradient(1px 1px at 92% 84%, rgba(14, 165, 233, 0.45) 100%, transparent);
+  background-size: 260px 260px;
+}
+
+.dark .space-starfield {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(224, 242, 254, 0.9) 100%, transparent),
+    radial-gradient(1px 1px at 38% 68%, rgba(186, 230, 253, 0.75) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 66% 18%, rgba(255, 255, 255, 0.95) 100%, transparent),
+    radial-gradient(1px 1px at 84% 52%, rgba(125, 211, 252, 0.7) 100%, transparent),
+    radial-gradient(1px 1px at 26% 88%, rgba(255, 255, 255, 0.65) 100%, transparent),
+    radial-gradient(1px 1px at 92% 84%, rgba(147, 197, 253, 0.8) 100%, transparent);
+  background-size: 240px 240px;
+}
+
+.space-starfield-lg {
+  background-image:
+    radial-gradient(1.5px 1.5px at 22% 40%, rgba(56, 189, 248, 0.6) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 74% 30%, rgba(96, 165, 250, 0.55) 100%, transparent),
+    radial-gradient(1px 1px at 54% 78%, rgba(125, 211, 252, 0.55) 100%, transparent);
+  background-size: 380px 380px;
+}
+
+.dark .space-starfield-lg {
+  background-image:
+    radial-gradient(1.5px 1.5px at 22% 40%, rgba(186, 230, 253, 0.9) 100%, transparent),
+    radial-gradient(2px 2px at 74% 30%, rgba(255, 255, 255, 0.85) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 54% 78%, rgba(125, 211, 252, 0.8) 100%, transparent);
+  background-size: 360px 360px;
+}
+
+@keyframes nebulaDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.04);
+  }
+}
+
+.space-twinkle {
+  animation: twinkleStar 4.5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes twinkleStar {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+.space-shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0) 0%, rgba(186, 230, 253, 0.9) 70%, rgba(255, 255, 255, 1) 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  opacity: 0;
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+
+.space-shooting-star-1 {
+  top: 14%;
+  left: -160px;
+  animation: shootingStar 11s ease-in-out infinite;
+}
+
+.space-shooting-star-2 {
+  top: 46%;
+  left: -180px;
+  animation: shootingStar 16s ease-in-out 5.5s infinite;
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(22deg) scaleX(0.6);
+  }
+  4% {
+    opacity: 0.85;
+  }
+  12% {
+    opacity: 0;
+    transform: translate3d(125vw, 48vh, 0) rotate(22deg) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(125vw, 48vh, 0) rotate(22deg) scaleX(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-nebula-layer,
+  .space-twinkle,
+  .space-shooting-star {
+    animation: none !important;
+  }
+  .space-shooting-star {
+    display: none;
+  }
 }
 
 /* Custom Scrollbar */
@@ -131,6 +438,47 @@ body::before {
   color: white;
 }
 
+/* ───────── Shared space-theme utilities (Loader / Projects / Contact / Footer) ───────── */
+.space-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%);
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+.orbit-cw { animation: orbitSpin 18s linear infinite; }
+.orbit-ccw { animation: orbitSpin 26s linear infinite reverse; }
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+.scan-line { animation: scanLine 3.2s ease-in-out infinite; }
+
+@keyframes pulseRing {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring { animation: pulseRing 2.4s ease-out infinite; }
+
+@keyframes rocketHover {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+.rocket-hover { animation: rocketHover 3.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-cw, .orbit-ccw, .scan-line, .pulse-ring, .rocket-hover, .animate-marquee {
+    animation: none !important;
+  }
+}
 
 
 /* CSS animations start at first paint, without waiting for React hydration */

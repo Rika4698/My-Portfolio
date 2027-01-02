@@ -344,7 +344,7 @@ export function Skills() {
     return (
         <section
             id="skills"
-            className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden bg-slate-50/70 dark:bg-[#020617]/60"
+            className="py-24 sm:py-32 px-4 sm:px-6 relative overflow-hidden "
         >
             {/* 3D Perspective Grid & Ambient Depth Orbs */}
             <div
