@@ -13,7 +13,7 @@ import { ClientReviews } from "@/components/ClientReviews";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background text-foreground selection:bg-purple-500/30 overflow-x-hidden">
+    <main className="relative min-h-screen bg-transparent text-foreground selection:bg-blue-500/30 overflow-x-hidden">
       <Loader />
       <Navbar />
       <Hero />

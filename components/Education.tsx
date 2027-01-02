@@ -622,15 +622,7 @@ export function Education() {
                                         <GlowCard
                                             key={activity.id}
                                             glowColor="rgba(99, 102, 241, 0.2)"
-                                            onClick={() =>
-                                                setModalData({
-                                                    title: activity.title,
-                                                    subtitle: `${activity.acronym} ${activity.year} • Certificate`,
-                                                    badge: activity.eventType,
-                                                    imageUrl: activity.certificateUrl || undefined,
-                                                    activity,
-                                                })
-                                            }
+                                          
                                             className="group h-full flex flex-col justify-between p-6 sm:p-8 rounded-[2rem] bg-white/85 dark:bg-[#0a0f1d]/85 backdrop-blur-xl border border-black/10 dark:border-white/10 ring-1 ring-inset ring-white/60 dark:ring-white/10 hover:border-sky-500/40 transition-colors shadow-[0_20px_50px_-15px_rgba(99,102,241,0.16)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] cursor-pointer"
                                         >
                                             <div className="space-y-5">
@@ -764,15 +756,7 @@ export function Education() {
                                         <GlowCard
                                             key={idx}
                                             glowColor={item.borderGlow}
-                                            onClick={() =>
-                                                item.certificateUrl &&
-                                                setModalData({
-                                                    title: item.degree,
-                                                    subtitle: `${item.institution} • ${item.period}`,
-                                                    badge: item.status,
-                                                    imageUrl: item.certificateUrl,
-                                                })
-                                            }
+                                            
                                             className="group h-full flex flex-col justify-between rounded-[2rem] bg-white/85 dark:bg-[#0a0f1d]/85 backdrop-blur-xl border border-black/10 dark:border-white/10 ring-1 ring-inset ring-white/60 dark:ring-white/10 hover:border-sky-500/40 p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(124,58,237,0.14)] dark:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] cursor-pointer transition-colors"
                                         >
                                             <div className="space-y-5">
@@ -834,10 +818,18 @@ export function Education() {
                                                             </div>
                                                         </div>
 
-                                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors flex-shrink-0 shadow-md shadow-sky-600/20">
+                                                        <button type="button"  onClick={() =>
+                                                item.certificateUrl &&
+                                                setModalData({
+                                                    title: item.degree,
+                                                    subtitle: `${item.institution} • ${item.period}`,
+                                                    badge: item.status,
+                                                    imageUrl: item.certificateUrl,
+                                                })
+                                            } className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 group-hover:bg-sky-500 text-white text-[10px] sm:text-xs font-black uppercase tracking-wider transition-colors flex-shrink-0 shadow-md shadow-sky-600/20">
                                                             Preview
                                                             <ExternalLink size={12} />
-                                                        </span>
+                                                        </button>
                                                     </div>
                                                 </div>
                                             )}
