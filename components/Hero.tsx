@@ -496,7 +496,7 @@ export function Hero() {
                             transition={{ delay: 0.55, duration: 0.7 }}
                             className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-semibold"
                         >
-                            From concept to code — I design and build scalable, high-performance digital products people love to use.
+                            Transforming ideas into innovative digital solutions through clean code, scalable architecture, and intuitive user experiences.
                         </motion.p>
 
                         {/* Open Recruiter Proof Strip (Inline Typography, Zero Cards) */}

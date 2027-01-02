@@ -97,7 +97,7 @@ export function Loader() {
                         />
                     ))}
 
-                    <div className="relative z-10 flex w-full max-w-sm flex-col items-center px-6 text-center">
+                    <div className="relative z-10 flex w-full max-w-xl flex-col items-center px-6 text-center">
                         {/* 3D orbital scene */}
                         <div
                             className="relative mb-10 flex h-[210px] w-[210px] items-center justify-center sm:h-[240px] sm:w-[240px]"
@@ -142,15 +142,34 @@ export function Loader() {
                             </div>
                         </div>
 
-                        <p className="mb-1 text-[10px] font-black uppercase tracking-[0.4em] text-sky-300/80">
+                         {/* 3D Typography Reveal */}
+                        <div className="space-y-3 [perspective:900px]">
+                            <motion.h1
+                                
+                            
+                                className="text-2xl sm:text-4xl md:text-[2.6rem] font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-500 dark:from-white dark:via-sky-200 dark:to-cyan-300"
+                            >
+                                Sharmin Akter Reka
+                                <span className="text-blue-600 dark:text-sky-400">.</span>
+                            </motion.h1>
+
+                            <motion.p
+                              
+                                className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-slate-600 dark:text-sky-200/70"
+                            >
+                                Full-Stack Developer &bull; Next.js &amp; MERN
+                            </motion.p>
+                        </div>
+
+                        {/* <p className="mb-1 text-[10px] font-black uppercase tracking-[0.4em] text-sky-300/80">
                             Sharmin Akter Reka
                         </p>
                         <p className="mb-8 text-xs font-semibold text-slate-400">
                             Full-Stack &amp; Front-End Developer
-                        </p>
+                        </p> */}
 
                         {/* Counter */}
-                        <div aria-hidden="true" className="mb-4 flex items-baseline gap-1 font-mono tabular-nums">
+                        <div aria-hidden="true" className="mb-4 mt-9 flex items-baseline gap-1 font-mono tabular-nums">
                             <span className="loader-count text-5xl font-black text-sky-100 sm:text-6xl" />
                             <span className="text-lg font-bold text-sky-400">%</span>
                         </div>
